@@ -5,6 +5,7 @@ CAPTCHA against GUI Agents** (ACM Multimedia 2026).
 
 [Dataset](#download-mvcap-bench) · [Examples](#examples) · [Paper](https://doi.org/10.1145/3767308.3835234) ·
 [Citation](CITATION.bib) · [Parameters](docs/PARAMETERS.md) ·
+[Motion preprocessing results](docs/MOTION_PREPROCESSING.md) ·
 [Third-party resources](THIRD_PARTY.md) · [Validation](docs/VALIDATION.md)
 
 MVCAP embeds a motion-defined foreground in dynamic background camouflage.
