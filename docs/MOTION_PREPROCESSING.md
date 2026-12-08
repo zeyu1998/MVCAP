@@ -2,6 +2,8 @@
 
 We evaluated four classical video-processing methods and one learned optical-flow method (RAFT) on the original MVCAP-Bench challenges. For each method, a vision-language model received the processed visual input and answered the original six-choice question. Each level contains 200 challenges. The score is the percentage answered correctly on the first attempt (Pass@1). Random guessing gives 16.7%.
 
+![Pass@1 for each level, method and model. All values appear in the following table.](motion-preprocessing.png)
+
 ## Offline six-choice results
 
 Each cell gives **L1 / L2 / L3** Pass@1 in percent. The first row shows performance on the original challenges. The final row shows the paired foreground-only control, which preserves the targets and choices while removing the dynamic background.

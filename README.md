@@ -20,6 +20,12 @@ generation variants. The fixed offline benchmark is publicly available as a
 separate GitHub Release download. Browser frontends and agent evaluation runners
 are outside this code release.
 
+## Motion preprocessing results
+
+[![Six-choice Pass@1 for five models, grouped by L1, L2 and L3](docs/motion-preprocessing.png)](docs/MOTION_PREPROCESSING.md)
+
+[Evaluation protocol and accessible data table](docs/MOTION_PREPROCESSING.md)
+
 ## Download MVCAP-Bench
 
 **[Download the complete offline benchmark (ZIP, 1.82 GB)](https://github.com/zeyu1998/MVCAP/releases/download/bench-v1.0/mvcap-bench-offline-v1.0.zip)**
