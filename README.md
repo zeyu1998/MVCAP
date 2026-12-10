@@ -1,53 +1,18 @@
-# MVCAP: Motion Vision CAPTCHA
+# MVCAP · Motion Vision CAPTCHA
 
-Generation code for **Invisible in Space, Visible in Time: Motion Vision
-CAPTCHA against GUI Agents** (ACM Multimedia 2026).
+**Invisible in Space, Visible in Time: Motion Vision CAPTCHA against GUI Agents**
 
-[Dataset](#download-mvcap-bench) · [Examples](#examples) · [Paper](https://doi.org/10.1145/3767308.3835234) ·
-[Citation](CITATION.bib) · [Parameters](docs/PARAMETERS.md) ·
-[Motion preprocessing results](docs/MOTION_PREPROCESSING.md) ·
-[Third-party resources](THIRD_PARTY.md) · [Validation](docs/VALIDATION.md)
+Zeyu Zhang, Dingyi Rong, Zijian Chen, Zicheng Zhang, Xiongkuo Min, and Guangtao Zhai · ACM Multimedia 2026
 
-MVCAP embeds a motion-defined foreground in dynamic background camouflage.
-The three levels reveal four-character text through coherent motion (L1),
-object structure through rotation (L2), and human action through point-light
-biological motion (L3).
+[Paper (arXiv)](https://arxiv.org/abs/2609.27461) · [ACM](https://doi.org/10.1145/3767308.3835234) · **[Hugging Face Dataset](https://huggingface.co/datasets/Shawnzeyu/MVCAP-Bench)** · **[Browse paired videos](https://huggingface.co/datasets/Shawnzeyu/MVCAP-Bench/viewer/default/test)** · [Download ZIP](#download-mvcap-bench) · [BibTeX](CITATION.bib)
 
-This repository provides the **L1/L2/L3 generators** and the matched
-**foreground-only control (MVCAP-Bench-FG)**. It includes the main
-`rigid_drift` condition and the existing `perturbed_drift` and `random_walk`
-generation variants. The fixed offline benchmark is publicly available as a
-separate GitHub Release download. Browser frontends and agent evaluation runners
-are outside this code release.
-
-## Motion preprocessing results
-
-[![Six-choice Pass@1 for five models, grouped by L1, L2 and L3](docs/motion-preprocessing.png)](docs/MOTION_PREPROCESSING.md)
-
-[Evaluation protocol and accessible data table](docs/MOTION_PREPROCESSING.md)
-
-## Download MVCAP-Bench
-
-**[Download the complete offline benchmark (ZIP, 1.82 GB)](https://github.com/zeyu1998/MVCAP/releases/download/bench-v1.0/mvcap-bench-offline-v1.0.zip)**
-
-[Release page](https://github.com/zeyu1998/MVCAP/releases/tag/bench-v1.0) ·
-[SHA-256 checksum](https://github.com/zeyu1998/MVCAP/releases/download/bench-v1.0/mvcap-bench-offline-v1.0.zip.sha256) ·
-[Dataset guide](docs/BENCHMARK.md)
-
-The archive contains **600 paired tasks**: 200 per level, with each original
-MVCAP-Bench challenge paired with its MVCAP-Bench-FG control. It includes
-**1,200 challenge videos**, option images/videos, six-choice annotations,
-ground truth, source mappings, and integrity checks. Download access is public;
-no email request is needed.
+Can a GUI agent read text, recognize an object, or identify a human action when the target emerges through motion? MVCAP-Bench tests this with **600 six-choice challenges**, 200 per level. Each challenge has a matched foreground-only control (MVCAP-Bench-FG) that shows the same target with the moving background removed.
 
 ## Examples
 
-Read each row from left to right: **Semantic Target**, **MVCAP-Bench**, and
-**MVCAP-Bench-FG**. The L2/L3 semantic targets animate in sync with the two
-motion stimuli in a three-second loop at the original speed. L1 shows the
-clean target text.
+Each animation shows the **semantic target** on the left, the **MVCAP-Bench challenge** in the middle, and its **foreground-only control** on the right.
 
-### L1 · Coherent motion: text
+### L1 · Reading text from coherent motion
 
 ![L1 coherent motion: semantic target CAPTCHA, the motion-defined challenge, and its foreground-only control.](docs/examples/l1-main-vs-fg.gif)
 
@@ -56,25 +21,50 @@ clean target text.
 The seven-letter word **CAPTCHA** is a custom illustration generated for this
 gallery. The standard L1 benchmark uses four-character targets.
 
-### L2 · Structural motion: object
+### L2 · Recognizing an object from structural motion
 
 ![L2 structural motion: a rotating motorbike semantic target, synchronized with the motion-defined challenge and its foreground-only control.](docs/examples/l2-main-vs-fg.gif)
 
 [View the 30 fps video](docs/examples/l2-main-vs-fg.mp4) ·
 [Semantic target GIF](docs/examples/l2-semantic-target.gif)
 
-### L3 · Biological motion: action
+### L3 · Recognizing an action from biological motion
 
 ![L3 biological motion: an animated kicking human semantic target, synchronized with the motion-defined challenge and its foreground-only control.](docs/examples/l3-main-vs-fg.gif)
 
 [View the 30 fps video](docs/examples/l3-main-vs-fg.mp4) ·
 [Semantic target GIF](docs/examples/l3-semantic-target.gif)
 
-These are illustrative stimuli; the benchmark presents each challenge as
-a six-way matching task. See [sample details and source acknowledgments](docs/examples/README.md).
-The [complete offline benchmark](#download-mvcap-bench) is publicly downloadable.
+[Sample details and source acknowledgments](docs/examples/README.md)
+
+## Download MVCAP-Bench
+
+[Explore the test split in your browser](https://huggingface.co/datasets/Shawnzeyu/MVCAP-Bench/viewer/default/test) or stream one pair in Python with the `datasets` package installed:
+
+```python
+from datasets import load_dataset
+
+pairs = load_dataset("Shawnzeyu/MVCAP-Bench", split="test", streaming=True)
+sample = next(iter(pairs.decode(False)))
+print(sample["id"], sample["question"])
+print(dict(zip("ABCDEF", sample["main_options"])))
+```
+
+Each row contains both videos (`main_video`, `fg_video`). The options can appear in a different order in each condition. Score the original challenge with `main_correct_label` and the control with `fg_correct_label`.
+
+[Download the offline ZIP (1.82 GB)](https://github.com/zeyu1998/MVCAP/releases/download/bench-v1.0/mvcap-bench-offline-v1.0.zip) · [Release notes](https://github.com/zeyu1998/MVCAP/releases/tag/bench-v1.0) · [SHA-256 checksum](https://github.com/zeyu1998/MVCAP/releases/download/bench-v1.0/mvcap-bench-offline-v1.0.zip.sha256) · [Dataset guide](docs/BENCHMARK.md)
+
+## Motion preprocessing results
+
+With Farnebäck motion boundaries as preprocessing, GPT-5-mini answered **200/200** L1 questions correctly, **58/200** on L2, and **24/200** on L3 in six-choice offline evaluation.
+
+[![Six-choice Pass@1 for five models on L1, L2 and L3](docs/motion-preprocessing.png)](docs/MOTION_PREPROCESSING.md)
+
+[Evaluation protocol and accessible data table](docs/MOTION_PREPROCESSING.md)
 
 ## Quick start: L1 and its foreground-only control
+
+The generators cover all three levels and their paired foreground-only controls. The paper uses `rigid_drift`. The repository also includes `perturbed_drift` and `random_walk` variants. See the [rendering parameters](docs/PARAMETERS.md) and [validation notes](docs/VALIDATION.md).
 
 Use Python 3.10–3.12 and install FFmpeg with `libx264` support. Run all
 commands from the repository root.
